@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility | SupremoRide</title>
+  <meta name="description" content="SupremoRide's commitment to an accessible website, and how to tell us about a barrier.">
+  <link rel="canonical" href="https://supremoride.com/accessibility/">
+  <meta name="theme-color" content="#0b1219">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="SupremoRide home">
+        <img src="/assets/logo-horizontal.png" alt="SupremoRide" width="640" height="213">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#explore">Explore</a>
+        <a href="/#how">How it works</a>
+        <a href="/#partners">Partners</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <a class="btn btn-red btn-sm" href="/#partners">Get featured</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="legal-hero">
+      <div class="wrap">
+        <p class="eyebrow">Legal</p>
+        <h1>Accessibility <em>statement</em></h1>
+        <p class="updated">Last reviewed December 14, 2026</p>
+      </div>
+    </header>
+
+    <article class="wrap legal">
+      <p>TravAlarm, Inc., which operates SupremoRide, wants everyone to be able to use <a href="https://supremoride.com/">supremoride.com</a>, including people with disabilities. We aim to meet the <a href="https://www.w3.org/TR/WCAG21/">Web Content Accessibility Guidelines (WCAG) 2.1</a> at Level AA.</p>
+
+      <h2 id="measures">What we've done</h2>
+      <ul>
+        <li>Pages use semantic HTML with landmarks and a logical heading order, so screen readers can navigate them.</li>
+        <li>A "Skip to content" link is the first thing keyboard users reach on every page.</li>
+        <li>Everything works with a keyboard alone, with a clearly visible focus outline.</li>
+        <li>Informative images have text alternatives, and decorative images are hidden from screen readers.</li>
+        <li>Text and buttons are designed to meet WCAG AA color-contrast ratios.</li>
+        <li>Layouts adapt to small screens and to browser zoom up to 200% without losing content.</li>
+        <li>Animations are minimal and switched off when your device asks for reduced motion.</li>
+        <li>The site doesn't use autoplaying audio or video, pop-ups or time limits.</li>
+      </ul>
+
+      <h2 id="limitations">Known limitations</h2>
+      <ul>
+        <li>Our banner artwork includes the SupremoRide logo as part of the image. Its text alternative describes what the image shows.</li>
+        <li>Featured businesses' own websites, which we link to, are outside our control and may not meet the same standards.</li>
+      </ul>
+      <p>We review the site when we make changes and keep working to improve it.</p>
+
+      <h2 id="feedback">Tell us about a barrier</h2>
+      <p>If something on the site doesn't work for you, or you need information in a different format, please let us know. Tell us the page, what you were trying to do and the problem you ran into, and we'll do our best to help and to fix it.</p>
+      <address>
+        Email: <a href="mailto:info@supremoride.com?subject=Accessibility">info@supremoride.com</a> (subject line "Accessibility")
+      </address>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="footer-brand" href="/">
+        <img src="/assets/symbol.png" alt="" width="40" height="40">
+        <span class="wordmark">Supremo<span>Ride</span></span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/#explore">Explore</a>
+        <a href="/#how">How it works</a>
+        <a href="/#partners">Partners</a>
+        <a href="mailto:info@supremoride.com">Contact</a>
+      </nav>
+    </div>
+    <div class="wrap footer-legal">
+      <nav class="legal-links" aria-label="Legal">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+        <a href="/accessibility/" aria-current="page">Accessibility</a>
+      </nav>
+      <p>SupremoRide is operated by TravAlarm, Inc. We showcase vehicles and events offered by independent companies, owners and organizers. Rentals, bookings and tickets are handled by them, not by SupremoRide.</p>
+      <p>© <span id="year">2026</span> TravAlarm, Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
