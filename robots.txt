@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://supremoride.com/sitemap.xml
