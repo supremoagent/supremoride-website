@@ -67,7 +67,7 @@ p { margin: 0; }
 .brand img { height: 46px; width: auto; }
 .nav { display: flex; gap: 28px; margin-left: auto; }
 .nav a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--muted); }
-.nav a:hover { color: var(--ink); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
 
 /* Hero */
 .hero { background: var(--white); }
@@ -145,6 +145,56 @@ p { margin: 0; }
 .credit a:hover { color: var(--ink); }
 .featured-foot { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
 
+/* Events */
+.on-calendar { background: var(--bg); }
+.on-calendar h2 em { white-space: nowrap; }
+.card-link { display: inline-block; margin-top: 16px; font-weight: 600; font-size: 15px; color: var(--red-text); text-decoration: none; }
+.card-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.on-calendar .events { border-color: #d6dadd; }
+.event {
+  position: relative; display: grid; grid-template-columns: 190px 1fr 270px; gap: 6px 32px;
+  padding: 24px 0; border-bottom: 1px solid var(--line);
+}
+.on-calendar .event { border-color: #d6dadd; }
+.event[hidden], .month[hidden], .month-nav li[hidden], .filters[hidden], .none[hidden] { display: none; }
+.event-date time {
+  display: block; font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.2; white-space: nowrap;
+}
+.event-date span, .event-meta span { color: var(--muted); font-size: 15px; }
+.event h3 { font-size: 23px; font-weight: 700; line-height: 1.2; margin-bottom: 5px; }
+.event h3 a { text-decoration: none; }
+.event h3 a::after { content: ""; position: absolute; inset: 0; }
+.event:hover h3 a { color: var(--red-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.event-main p { color: var(--muted); font-size: 16px; }
+.event-meta { font-size: 15px; line-height: 1.5; padding-top: 3px; }
+.event-meta strong { display: block; font-weight: 600; }
+.event-meta .event-free { color: var(--red-text); font-weight: 600; }
+.event-free::before { content: "·"; margin: 0 5px 0 2px; color: var(--muted); }
+
+.hero-note { max-width: 640px; margin-top: 16px; font-size: 18px; color: var(--muted); }
+.calendar { padding-block: 32px 104px; }
+.calendar-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding-bottom: 8px; }
+.month-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.month-nav a { display: block; padding: 6px 0; font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; }
+.month-nav a:hover { color: var(--red-text); text-decoration: underline; text-underline-offset: 4px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; font-size: 15px; }
+.filters label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.filters select {
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--white);
+  border: 1px solid #8e9ba5; border-radius: 8px; padding: 8px 10px; min-height: 42px;
+}
+.filters p { color: var(--muted); min-width: 64px; }
+.month { margin-top: 56px; scroll-margin-top: 92px; }
+.month h2 { font-size: 34px; font-weight: 800; margin-bottom: 18px; }
+.month h2 span { color: var(--muted); font-weight: 600; }
+.none { margin-top: 56px; padding: 40px 0; border-block: 1px solid var(--line); }
+.none p { font-size: 18px; margin-bottom: 18px; }
+.calendar-foot { margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+.calendar-foot .fine { max-width: none; }
+.calendar-foot h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.calendar-foot div p { color: var(--muted); margin-bottom: 20px; }
+
 /* How it works */
 .how { background: var(--ink); color: #fff; padding-bottom: 0; }
 .steps {
@@ -217,8 +267,14 @@ p { margin: 0; }
 /* Responsive */
 @media (max-width: 980px) {
   .cards, .partner-grid, .rides { grid-template-columns: repeat(2, 1fr); }
-  .nav { gap: 18px; }
-  .nav a { white-space: nowrap; }
+  .header-row { gap: 20px; }
+  .brand { flex: none; }
+  .nav { gap: 14px; }
+  .nav a { white-space: nowrap; font-size: 14px; }
+  .event { grid-template-columns: 160px 1fr; }
+  .event-meta { grid-column: 2; }
+  .event-meta strong { display: inline; }
+  .event-meta strong::after { content: " ·"; font-weight: 400; color: var(--muted); }
   .hero-copy { grid-template-columns: 1fr; gap: 24px; padding-block: 48px 72px; }
 }
 @media (max-width: 760px) {
@@ -228,7 +284,17 @@ p { margin: 0; }
   .brand img { height: 38px; }
   .section { padding-block: 72px; }
   .section-head { margin-bottom: 40px; }
-  .cards, .partner-grid, .steps, .rides { grid-template-columns: 1fr; }
+  .cards, .partner-grid, .steps, .rides, .calendar-foot { grid-template-columns: 1fr; }
+  .event { grid-template-columns: 1fr; padding: 20px 0; }
+  .event-meta { grid-column: 1; }
+  .event-date { display: flex; align-items: baseline; gap: 10px; }
+  .event-date time { font-size: 18px; color: var(--red-text); }
+  .event h3, .month h2 { text-wrap: balance; }
+  .month-nav ul { gap: 2px 20px; }
+  .filters, .filters label { width: 100%; }
+  .filters label { justify-content: space-between; }
+  .filters select { flex: 0 1 240px; }
+  .calendar { padding-block: 24px 80px; }
   .strip img { aspect-ratio: 1640 / 560; }
   .strip-dark { margin-top: 56px; }
   .contact-box { padding-bottom: 80px; }

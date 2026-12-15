@@ -58,6 +58,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#explore">Explore</a>
         <a href="#featured">Featured</a>
+        <a href="/events/">Events</a>
         <a href="#how">How it works</a>
         <a href="#partners">Partners</a>
         <a href="#contact">Contact</a>
@@ -131,6 +132,7 @@
             </span>
             <h3>Car events</h3>
             <p>Meets, shows, track days and rallies worth putting on your calendar.</p>
+            <a class="card-link" href="/events/">See 2027 events <span aria-hidden="true">→</span></a>
           </li>
           <li class="card card-cta">
             <h3>Got something remarkable?</h3>
@@ -256,6 +258,70 @@
       </div>
     </section>
 
+    <section class="section on-calendar" id="events" aria-labelledby="events-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">On the calendar</p>
+          <h2 id="events-title">2027 California <em>car events.</em></h2>
+          <p>A few of the big ones. The full calendar covers shows, concours, races, rallies, auctions and swap meets across the state.</p>
+        </header>
+        <ul class="events" role="list">
+          <li class="event" data-end="2027-01-03" data-area="south" data-type="show">
+            <p class="event-date"><time datetime="2026-12-31">Dec 31 – Jan 3</time> <span>Thu to Sun</span></p>
+            <div class="event-main">
+              <h3><a href="https://sdautoshow.com">San Diego International Auto Show</a></h3>
+              <p>The city's big auto show, over New Year's weekend.</p>
+            </div>
+            <p class="event-meta"><strong>San Diego Convention Center</strong> <span>Auto show</span></p>
+          </li>
+          <li class="event" data-end="2027-02-07" data-area="south" data-type="show">
+            <p class="event-date"><time datetime="2027-02-05">Feb 5–7</time> <span>Fri to Sun</span></p>
+            <div class="event-main">
+              <h3><a href="https://rodshows.com">Grand National Roadster Show</a></h3>
+              <p>The 77th edition, with more than 500 roadsters, hot rods and customs indoors.</p>
+            </div>
+            <p class="event-meta"><strong>Fairplex, Pomona</strong> <span>Car show</span></p>
+          </li>
+          <li class="event" data-end="2027-04-18" data-area="south" data-type="race">
+            <p class="event-date"><time datetime="2027-04-16">Apr 16–18</time> <span>Fri to Sun</span></p>
+            <div class="event-main">
+              <h3><a href="https://www.gplb.com">Acura Grand Prix of Long Beach</a></h3>
+              <p>INDYCAR and IMSA sports cars on a street circuit by the harbor.</p>
+            </div>
+            <p class="event-meta"><strong>Streets of Long Beach</strong> <span>Racing</span></p>
+          </li>
+          <li class="event" data-end="2027-04-25" data-area="south" data-type="concours">
+            <p class="event-date"><time datetime="2027-04-23">Apr 23–25</time> <span>Fri to Sun</span></p>
+            <div class="event-main">
+              <h3><a href="https://www.lajollaconcours.com">La Jolla Concours d'Elegance</a></h3>
+              <p>A weekend of collector cars above the ocean. The concours itself is on Sunday.</p>
+            </div>
+            <p class="event-meta"><strong>La Jolla Cove</strong> <span>Concours</span></p>
+          </li>
+          <li class="event" data-end="2027-08-14" data-area="central" data-type="race">
+            <p class="event-date"><time datetime="2027-08-11">Aug 11–14</time> <span>Wed to Sat</span></p>
+            <div class="event-main">
+              <h3><a href="https://weathertechraceway.com/pages/rolex-monterey-motorsports-reunion">Rolex Monterey Motorsports Reunion</a></h3>
+              <p>Historic race cars back on track, in Laguna Seca's 70th anniversary year.</p>
+            </div>
+            <p class="event-meta"><strong>Laguna Seca, Monterey</strong> <span>Racing</span></p>
+          </li>
+          <li class="event" data-end="2027-08-15" data-area="central" data-type="concours">
+            <p class="event-date"><time datetime="2027-08-15">Aug 15</time> <span>Sunday</span></p>
+            <div class="event-main">
+              <h3><a href="https://www.pebblebeachconcours.net">Pebble Beach Concours d'Elegance</a></h3>
+              <p>The 76th edition of one of the best-known car shows in the world.</p>
+            </div>
+            <p class="event-meta"><strong>The Lodge at Pebble Beach</strong> <span>Concours</span></p>
+          </li>
+        </ul>
+        <div class="featured-foot">
+          <a class="btn btn-dark" href="/events/">See the full calendar <span aria-hidden="true">→</span></a>
+          <p class="fine">Dates come from the organizers and can change. SupremoRide doesn't run these events or sell tickets.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section how" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <header class="section-head on-dark">
@@ -335,6 +401,7 @@
       <nav class="footer-nav" aria-label="Footer">
         <a href="#explore">Explore</a>
         <a href="#featured">Featured</a>
+        <a href="/events/">Events</a>
         <a href="#how">How it works</a>
         <a href="#partners">Partners</a>
         <a href="mailto:info@supremoride.com">Contact</a>
@@ -351,6 +418,15 @@
     </div>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Hide events that have ended.
+    (function () {
+      var d = new Date();
+      var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      document.querySelectorAll('.event').forEach(function (ev) { ev.hidden = ev.dataset.end < today; });
+    })();
+  </script>
 </body>
 </html>

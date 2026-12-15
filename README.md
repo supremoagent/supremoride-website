@@ -3,6 +3,7 @@
 Static website for SupremoRide, a brand operated by TravAlarm, Inc., hosted on GitHub Pages with the custom domain `supremoride.com`.
 
 - `index.html`: the homepage
+- `events/`: 2027 California car events. Each event is one `<li class="event">`; `data-end` (the last day) hides it once it has passed. Check dates on the organizer's site and update the "last checked" date. The homepage repeats six of these events
 - `privacy/`, `terms/`, `accessibility/`: legal pages (Privacy Policy, Terms of Use, Accessibility statement), effective 2026-12-14
 - `styles.css`: all styling
 - `assets/`: logo, favicons and banner images (from the SupremoRide brand kit)
@@ -11,6 +12,6 @@ Static website for SupremoRide, a brand operated by TravAlarm, Inc., hosted on G
 
 To update the site, edit the files and push to `main`. GitHub Pages republishes within a minute or two.
 
-The header and footer are repeated in each HTML page. If you change one, update all four pages. When a legal page changes, update its effective date.
+The header and footer are repeated in each HTML page. If you change one, update all five pages. When a legal page changes, update its effective date.
 
 DNS (GoDaddy): apex `A` records point to GitHub Pages (185.199.108-111.153) and `www` is a `CNAME` to `supremoagent.github.io`. Email (MX/SPF) stays with Hostinger.
