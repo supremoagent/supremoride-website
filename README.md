@@ -6,6 +6,7 @@ Static website for SupremoRide, a brand operated by TravAlarm, Inc., hosted on G
 - `privacy/`, `terms/`, `accessibility/`: legal pages (Privacy Policy, Terms of Use, Accessibility statement), effective 2026-12-14
 - `styles.css`: all styling
 - `assets/`: logo, favicons and banner images (from the SupremoRide brand kit)
+- `assets/nizo/`: car photos by Nizo Luxury, licensed CC BY 4.0 (https://www.nizoluxury.com/photos/). Keep the credit line and both links under every photo
 - `CNAME`: tells GitHub Pages to serve this site at supremoride.com
 
 To update the site, edit the files and push to `main`. GitHub Pages republishes within a minute or two.
