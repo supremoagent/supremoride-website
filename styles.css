@@ -195,6 +195,22 @@ p { margin: 0; }
 .calendar-foot h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
 .calendar-foot div p { color: var(--muted); margin-bottom: 20px; }
 
+/* Car clubs */
+.club { grid-template-columns: 1fr 340px; }
+.group-note { max-width: 680px; color: var(--muted); margin: -6px 0 22px; }
+.clubs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; align-items: center; }
+.clubs-row .section-head { margin-bottom: 0; }
+.clubs-row .section-head .btn { margin-top: 28px; }
+.club-kinds { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.club-kinds a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding: 15px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink);
+}
+.club-kinds strong { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.25; }
+.club-kinds span { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.club-kinds a:hover strong { color: var(--red-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.card-link + .card-link { margin-left: 18px; }
+
 /* How it works */
 .how { background: var(--ink); color: #fff; padding-bottom: 0; }
 .steps {
@@ -271,10 +287,14 @@ p { margin: 0; }
   .brand { flex: none; }
   .nav { gap: 14px; }
   .nav a { white-space: nowrap; font-size: 14px; }
+  .nav a[href$="#how"] { display: none; }
   .event { grid-template-columns: 160px 1fr; }
   .event-meta { grid-column: 2; }
+  .club { grid-template-columns: 1fr; }
+  .club .event-meta { grid-column: 1; }
+  .clubs-row { gap: 40px; }
   .event-meta strong { display: inline; }
-  .event-meta strong::after { content: " ·"; font-weight: 400; color: var(--muted); }
+  .event-meta strong:not(:last-child)::after { content: " ·"; font-weight: 400; color: var(--muted); }
   .hero-copy { grid-template-columns: 1fr; gap: 24px; padding-block: 48px 72px; }
 }
 @media (max-width: 760px) {
@@ -284,7 +304,7 @@ p { margin: 0; }
   .brand img { height: 38px; }
   .section { padding-block: 72px; }
   .section-head { margin-bottom: 40px; }
-  .cards, .partner-grid, .steps, .rides, .calendar-foot { grid-template-columns: 1fr; }
+  .cards, .partner-grid, .steps, .rides, .calendar-foot, .clubs-row { grid-template-columns: 1fr; }
   .event { grid-template-columns: 1fr; padding: 20px 0; }
   .event-meta { grid-column: 1; }
   .event-date { display: flex; align-items: baseline; gap: 10px; }
@@ -318,6 +338,7 @@ a.footer-brand { text-decoration: none; }
 /* Legal pages */
 .legal-hero { background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 72px 48px; }
 .legal-hero h1 { font-size: clamp(38px, 5.4vw, 62px); font-weight: 800; font-style: italic; }
+.legal-hero h1 em { white-space: nowrap; }
 .legal-hero .updated { color: var(--muted); margin-top: 14px; font-size: 15px; }
 .legal { max-width: 780px; padding-block: 56px 104px; color: #26313b; }
 .legal h2 { font-size: 27px; font-weight: 700; margin: 52px 0 14px; scroll-margin-top: 90px; }
